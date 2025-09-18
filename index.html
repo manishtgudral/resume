@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manish Thakur - Lead Developer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Floating navigation */
+        .floating-nav {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .nav-dot:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .nav-dot::after {
+            content: attr(data-section);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-dot:hover::after {
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            animation: slideUp 1s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .header .title {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.7s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.95em;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-info span:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+        .section:nth-child(6) { animation-delay: 0.6s; }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .section-title:hover {
+            color: #5a6fd8;
+            transform: translateX(10px);
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #5a6fd8;
+            transition: width 0.3s ease;
+        }
+
+        .section-title:hover::before {
+            width: 100%;
+        }
+
+        .summary {
+            font-size: 1.05em;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .competencies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .competency-category {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .competency-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .competency-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-left-color: #5a6fd8;
+        }
+
+        .competency-category:hover::before {
+            left: 100%;
+        }
+
+        .competency-category h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .competency-category ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .competency-category li {
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .competency-category li:before {
+            content: "•";
+            color: #667eea;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .experience-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+        .experience-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .experience-item:last-child {
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        /* Skill progress bars */
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 4px;
+            width: 0;
+            transition: width 2s ease-in-out;
+        }
+
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .company {
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .duration {
+            color: #666;
+            font-size: 0.95em;
+            font-style: italic;
+        }
+
+        .project-title {
+            font-weight: 600;
+            color: #333;
+            margin: 15px 0 8px 0;
+            font-size: 1.05em;
+        }
+
+        .project-description {
+            margin-left: 20px;
+        }
+
+        .project-description ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .project-description li {
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+
+        .technologies {
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+        }
+
+        .education-item {
+            margin-bottom: 20px;
+        }
+
+        .degree {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .institution {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .year {
+            color: #666;
+            font-style: italic;
+        }
+
+        .achievements ul {
+            padding-left: 20px;
+        }
+
+        .achievements li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .job-header {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .competencies {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tech-tag {
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Interactive tech tags */
+        .tech-tag {
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tech-tag:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Pulse animation for important elements */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Typing animation */
+        .typing {
+            overflow: hidden;
+            border-right: 2px solid #667eea;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #667eea; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading screen -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Animated background particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Floating navigation -->
+    <div class="floating-nav">
+        <div class="nav-dot active" data-section="Summary" onclick="scrollToSection('summary')"></div>
+        <div class="nav-dot" data-section="Skills" onclick="scrollToSection('competencies')"></div>
+        <div class="nav-dot" data-section="Experience" onclick="scrollToSection('experience')"></div>
+        <div class="nav-dot" data-section="Education" onclick="scrollToSection('education')"></div>
+        <div class="nav-dot" data-section="Achievements" onclick="scrollToSection('achievements')"></div>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="container">
+        <header class="header">
+            <h1>MANISH THAKUR</h1>
+            <div class="title">Lead Developer | Backend Developer | Java Developer</div>
+            <div class="contact-info">
+                <span>📞 +91-8826088291</span>
+                <span>✉️ manish.gudral@gmail.com</span>
+                <span>🔗 linkedin.com/in/manish-thakur-b6526441</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="section" id="summary">
+                <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
+                <div class="summary">
+                    Experienced backend Developer with 11+ years of expertise in delivering enterprise grade solutions across SaaS, Payments, E-commerce and more web-based applications. Java technology stack, web services and microservices. Expertise in solving complex business problems. Proven track record of delivering robust and scalable solutions that exceed client expectations.
+                </div>
+            </section>
+
+            <section class="section" id="competencies">
+                <h2 class="section-title">CORE COMPETENCIES</h2>
+                <div class="competencies">
+                    <div class="competency-category">
+                        <h4>Programming Languages</h4>
+                        <ul>
+                            <li>Java, Python, Node.js</li>
+                            <li>JavaScript, SQL</li>
+                        </ul>
+                    </div>
+                    <div class="competency-category">
+                        <h4>Frameworks & Libraries</h4>
+                        <ul>
+                            <li>Spring Boot, Flask REST Framework</li>
+                            <li>React</li>
+                        </ul>
+                    </div>
+                    <div class="competency-category">
+                        <h4>Database Technologies</h4>
+                        <ul>
+                            <li>MySQL, PostgreSQL</li>
+                            <li>NoSQL (Basic/Lead team)</li>
+                        </ul>
+                    </div>
+                    <div class="competency-category">
+                        <h4>Cloud & DevOps</h4>
+                        <ul>
+                            <li>AWS (EC2, S3, CloudFront, RDS)</li>
+                            <li>Azure (AKS, AppInsights, Service Bus)</li>
+                            <li>Docker, CI/CD Pipelines</li>
+                        </ul>
+                    </div>
+                    <div class="competency-category">
+                        <h4>Security & AI</h4>
+                        <ul>
+                            <li>Spring Security, JWT, OAuth2</li>
+                            <li>Generative AI (Basic)</li>
+                            <li>OpenAI, Claude3, RAG</li>
+                        </ul>
+                    </div>
+                    <div class="competency-category">
+                        <h4>Key Skills</h4>
+                        <ul>
+                            <li>Leading cross-functional tech teams</li>
+                            <li>Design patterns and algorithms</li>
+                            <li>Web security expertise</li>
+                            <li>Mathematical problem-solving</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="experience">
+                <h2 class="section-title">PROFESSIONAL EXPERIENCE</h2>
+                
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">LEAD DEVELOPER</div>
+                            <div class="company">IMPRESSICO BUSINESS SOLUTIONS</div>
+                        </div>
+                        <div class="duration">December 2016 - Present</div>
+                    </div>
+                    
+                    <div class="project-title">EZCORP - Financial Management System (March 2021 - Present)</div>
+                    <div class="project-description">
+                        <ul>
+                            <li>Developed comprehensive financial management system for EZCorp, a leading provider of pawnshop and payday loan services</li>
+                            <li>Streamlined financial operations, improved customer service, and ensured compliance with regulatory requirements</li>
+                            <li>Conducted requirement analysis, development, and code review</li>
+                            <li>Implemented microservices architecture for scalable and maintainable solution</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-title">PABSA - Snooker/Billiards Tournament Management (March 2020 - January 2021)</div>
+                    <div class="project-description">
+                        <ul>
+                            <li>Developed and implemented tournament management system for Snooker/Billiards organizations and clubs across the U.S.</li>
+                            <li>Built service offering enabling organizations to live stream matches with scores overlaid</li>
+                            <li>Enabled internet fans to watch tournaments remotely</li>
+                            <li>Conducted requirement analysis and development</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-title">Panasonic IoT - Smart Home Solution (January 2019 - March 2020)</div>
+                    <div class="project-description">
+                        <ul>
+                            <li>Developed and implemented smart-home solution to enrich lifestyle of B2C customers</li>
+                            <li>Enabled remote controlling and monitoring of various Panasonic appliances (washing machine, air conditioner, etc.)</li>
+                            <li>Integrated with intuitive mobile app and voice-based virtual assistants (Alexa and Google Home)</li>
+                            <li>Implemented microservices architecture with Redis caching for optimal performance</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-title">Video Analytics (December 2016 - April 2017)</div>
+                    <div class="project-description">
+                        <ul>
+                            <li>Developed system for capturing real-time data from AWS and storing in HDFS</li>
+                            <li>Transformed data and generated reports for user experience analysis</li>
+                            <li>Implemented data processing pipeline for analytics and reporting</li>
+                        </ul>
+                    </div>
+
+                    <div class="technologies">
+                        <strong>Technologies:</strong> Java, Spring Boot, Swagger, Azure, AWS, Microservices, AppInsights, Stripe, Docker, Redis, HDFS
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">SOFTWARE ENGINEER</div>
+                            <div class="company">APTARA TECHNOLOGY</div>
+                        </div>
+                        <div class="duration">April 2016 - December 2016</div>
+                    </div>
+                    <div class="project-description">
+                        <p>Worked with Aptara, Inc., a US-based media company specializing in digital content development. Gained experience in enterprise-level software development and digital content management systems.</p>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">SOFTWARE ENGINEER</div>
+                            <div class="company">NIIT LIMITED</div>
+                        </div>
+                        <div class="duration">February 2014 - April 2016</div>
+                    </div>
+                    <div class="project-description">
+                        <p>Worked at NIIT Limited, a leading IT training and education company. Gained foundational experience in software development and enterprise solutions.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">TECHNICAL SKILLS</h2>
+                <div class="competencies">
+                    <div class="competency-category">
+                        <h4>Programming Languages</h4>
+                        <ul>
+                            <li>Java, Python, Node.js</li>
+                            <li>JavaScript, SQL</li>
+                        </ul>
+                    </div>
+                    <div class="competency-category">
+                        <h4>Frameworks & Libraries</h4>
+                        <ul>
+                            <li>Spring Boot, Flask REST Framework</li>
+                            <li>React</li>
+                        </ul>
+                    </div>
+                    <div class="competency-category">
+                        <h4>Databases</h4>
+                        <ul>
+                            <li>MySQL, PostgreSQL</li>
+                            <li>NoSQL (Basic/Lead team)</li>
+                        </ul>
+                    </div>
+                    <div class="competency-category">
+                        <h4>Cloud & DevOps</h4>
+                        <ul>
+                            <li>AWS (EC2, S3, CloudFront, RDS)</li>
+                            <li>Azure (AKS, AppInsights, Service Bus)</li>
+                            <li>Docker, CI/CD Pipelines</li>
+                        </ul>
+                    </div>
+                    <div class="competency-category">
+                        <h4>Security & AI</h4>
+                        <ul>
+                            <li>Spring Security, JWT, OAuth2</li>
+                            <li>Generative AI (Basic)</li>
+                            <li>OpenAI, Claude3, RAG</li>
+                        </ul>
+                    </div>
+                    <div class="competency-category">
+                        <h4>Tools & Technologies</h4>
+                        <ul>
+                            <li>Swagger, Redis</li>
+                            <li>HDFS, Stripe</li>
+                            <li>Microservices Architecture</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="education">
+                <h2 class="section-title">EDUCATION</h2>
+                <div class="education-item">
+                    <div class="degree">B.Tech in Information Technology</div>
+                    <div class="institution">Bhutta College of Engineering Technology - PTU</div>
+                </div>
+            </section>
+
+            <section class="section" id="achievements">
+                <h2 class="section-title">KEY ACHIEVEMENTS</h2>
+                <div class="achievements">
+                    <ul>
+                        <li>Led cross-functional tech teams ensuring timely product delivery and alignment with project goals</li>
+                        <li>Delivered enterprise-grade solutions across SaaS, Payments, and E-commerce domains</li>
+                        <li>Successfully implemented microservices architecture for scalable and maintainable applications</li>
+                        <li>Developed comprehensive financial management system for EZCorp with regulatory compliance</li>
+                        <li>Built smart-home IoT solution integrated with voice assistants (Alexa and Google Home)</li>
+                        <li>Implemented real-time video analytics system with AWS and HDFS integration</li>
+                        <li>Established CI/CD pipelines for seamless and automated deployments</li>
+                        <li>Ensured web security and data integrity across all applications</li>
+                        <li>Applied mathematical problem-solving approach to complex technical challenges</li>
+                        <li>Mentored and led development teams in multiple organizations</li>
+                        <li>Successfully delivered 11+ years of robust and scalable solutions exceeding client expectations</li>
+                        <li>Implemented cloud-native solutions using AWS and Azure platforms</li>
+                        <li>Developed tournament management system with live streaming capabilities</li>
+                        <li>Applied design patterns and algorithms for efficient and scalable solutions</li>
+                        <li>Integrated payment processing systems using Stripe for financial applications</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Create animated particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Scroll to section function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Update navigation dots based on scroll position
+        function updateNavigationDots() {
+            const sections = ['summary', 'competencies', 'experience', 'education', 'achievements'];
+            const navDots = document.querySelectorAll('.nav-dot');
+            
+            let currentSection = '';
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 100 && rect.bottom >= 100) {
+                        currentSection = sectionId;
+                    }
+                }
+            });
+
+            navDots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.onclick.toString().includes(currentSection)) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        // Show/hide scroll to top button
+        function toggleScrollToTop() {
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        }
+
+        // Animate skill bars on scroll
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            skillBars.forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const percentage = bar.getAttribute('data-percentage') || '90';
+                    bar.style.width = percentage + '%';
+                }
+            });
+        }
+
+        // Add hover effects to competency categories
+        function addHoverEffects() {
+            const categories = document.querySelectorAll('.competency-category');
+            categories.forEach(category => {
+                category.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                category.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        }
+
+        // Add click effects to experience items
+        function addClickEffects() {
+            const experienceItems = document.querySelectorAll('.experience-item');
+            experienceItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.style.transform = 'translateX(15px) scale(1.02)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateX(10px) scale(1)';
+                    }, 200);
+                });
+            });
+        }
+
+        // Add typing effect to title
+        function addTypingEffect() {
+            const title = document.querySelector('.title');
+            const text = title.textContent;
+            title.textContent = '';
+            title.classList.add('typing');
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < text.length) {
+                    title.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            };
+            setTimeout(typeWriter, 1000);
+        }
+
+        // Initialize all interactive features
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            addHoverEffects();
+            addClickEffects();
+            addTypingEffect();
+            
+            // Scroll event listeners
+            window.addEventListener('scroll', function() {
+                updateNavigationDots();
+                toggleScrollToTop();
+                animateSkillBars();
+            });
+
+            // Add pulse effect to important elements
+            const importantElements = document.querySelectorAll('.job-title, .company');
+            importantElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.classList.add('pulse');
+                });
+                element.addEventListener('mouseleave', function() {
+                    this.classList.remove('pulse');
+                });
+            });
+        });
+
+        // Add smooth reveal animation for sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
