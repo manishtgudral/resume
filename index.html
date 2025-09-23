@@ -439,7 +439,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="name">MANISH TTHAKUR</div>
+            <div class="name">MANISH THAKUR</div>
             <div class="title">Lead Developer  | Backend Developer | Java Developer</div>
             <div class="contact-info">
                 Phone: +91-8826088291 | Email: manish.gudral@gmail.com<br>
@@ -522,19 +522,18 @@
             <li>Applied <span class="tech-highlight">Gang of Four Design Patterns</span> (Factory, Strategy, Observer, Command, Template Method) and <span class="tech-highlight">SOLID Principles</span> for maintainable and scalable code architecture</li>
         </ul>
 
-        <div class="project-title">Kafka Integration with Docker & Kubernetes for Microservices</div>
+        <!-- Project: GenAI PDF Q&A — replaced previous Kafka project block -->
+        <div class="project-title">GenAI PDF Q&A — Spring Boot + Spring AI (with Python MCP Streamable HTTP)</div>
         <ul class="bullet-points">
-            <li>Implemented robust, scalable messaging backbone using <span class="tech-highlight">Apache Kafka</span> for asynchronous communication among microservices deployed in <span class="tech-highlight">Kubernetes</span> cluster</li>
-            <li>Containerized all components using <span class="tech-highlight">Docker</span> and configured Kafka brokers, Zookeeper, Kafka UI, and Schema Registry with Persistent Volumes (PV/PVC) for data durability</li>
-            <li>Set up Kafka Cluster on Kubernetes using <span class="tech-highlight">Helm charts</span> and custom YAMLs for production-grade deployment</li>
-            <li>Used Persistent Volumes to ensure broker state and logs are retained across pod restarts</li>
-            <li>Designed producer-consumer architecture across multiple microservices for event-driven communication using <span class="tech-highlight">Observer Pattern</span></li>
-            <li>Integrated Kafka with Spring Boot microservices using <span class="tech-highlight">spring-kafka</span> for both publishing and consuming events</li>
-            <li>Ensured secure and fault-tolerant communication using Kafka topics, partitions, and consumer groups</li>
-            <li>Implemented health checks, resource limits, and readiness/liveness probes for Kafka and microservices</li>
-            <li>Enabled observability via Kafka UI and application-level logging</li>
-            <li>Applied <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology ensuring <span class="highlight">90%+ test coverage</span> for all Kafka integration components</li>
-            <li>Implemented <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles for event-driven microservices architecture and <span class="tech-highlight">Gang of Four Design Patterns</span> for scalable messaging solutions</li>
+            <li>Built a PDF question‑answering system: upload a PDF → ask questions → receive answers using <span class="tech-highlight">RAG (Retrieval-Augmented Generation)</span></li>
+            <li>Architecture: <span class="tech-highlight">Spring Boot</span> backend with <span class="tech-highlight">Spring AI</span> for model integrations, and supporting components implemented in <span class="tech-highlight">Python</span> using <span class="tech-highlight">MCP Streamable HTTP</span> for streaming workflows</li>
+            <li>Easy setup – <span class="tech-highlight">Spring AI</span> integrates smoothly with Spring Boot; only a few configuration properties needed, no heavy glue code</li>
+            <li>ChatClient abstraction – single API layer to swap between model providers (OpenAI, Ollama, etc.), enabling seamless provider switching</li>
+            <li>RAG stack – used <span class="tech-highlight">PostgreSQL</span> + <span class="tech-highlight">pgvector</span> as the VectorStore; made embedding storage and retrieval plug-and-play</li>
+            <li>Streaming support – leveraged <span class="tech-highlight">MCP Streamable HTTP</span> from the Python side to stream embedding and inference pipelines for lower latency responses</li>
+            <li>Enterprise readiness – Spring Boot provided dependency injection, security, structure, and observability out of the box, making the app feel production-ready</li>
+            <li>Why not only Python? – while <span class="tech-highlight">LangChain</span> is excellent for fast prototypes, Java + Spring AI offered stronger type-safety, better deployment ergonomics, and fit enterprise conventions</li>
+            <li>Developer experience – modular design, clear separation between ingestion, vector storage, and serving; easy to extend to other model providers and vector DBs</li>
         </ul>
 
         <div class="project-title">Panasonic(IOT) Duration Jan 2019 – Mar 2020</div>
