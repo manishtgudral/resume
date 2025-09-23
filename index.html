@@ -531,8 +531,8 @@
             <li>ChatClient abstraction – single API layer to swap between model providers (OpenAI, Ollama, etc.), enabling seamless provider switching</li>
             <li>RAG stack – used <span class="tech-highlight">PostgreSQL</span> + <span class="tech-highlight">pgvector</span> as the VectorStore; made embedding storage and retrieval plug-and-play</li>
             <li>Streaming support – leveraged <span class="tech-highlight">MCP Streamable HTTP</span> from the Python side to stream embedding and inference pipelines for lower latency responses</li>
-            <li>Enterprise readiness – Spring Boot provided dependency injection, security, structure, and observability out of the box, making the app feel production-ready</li>
-            <li>Why not only Python? – while <span class="tech-highlight">LangChain</span> is excellent for fast prototypes, Java + Spring AI offered stronger type-safety, better deployment ergonomics, and fit enterprise conventions</li>
+            <!-- <li>Enterprise readiness – Spring Boot provided dependency injection, security, structure, and observability out of the box, making the app feel production-ready</li> -->
+            <!-- <li>Why not only Python? – while <span class="tech-highlight">LangChain</span> is excellent for fast prototypes, Java + Spring AI offered stronger type-safety, better deployment ergonomics, and fit enterprise conventions</li> -->
             <li>Developer experience – modular design, clear separation between ingestion, vector storage, and serving; easy to extend to other model providers and vector DBs</li>
         </ul>
 
