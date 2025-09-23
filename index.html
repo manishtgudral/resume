@@ -3,1077 +3,725 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manish Thakur - Lead Developer</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Manish Thakur - lead Developer</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        /* Base styles with responsive font sizing */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
+            margin: 0;
+            padding: clamp(10px, 2vw, 20px);
+            color: #2c3e50;
+            background-color: #ffffff;
+            font-size: clamp(14px, 1.6vw, 16px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
         }
-
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Loading animation */
-        .loading {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease-out;
-        }
-
-        .loading.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .loading-spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-top: 3px solid white;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Floating navigation */
-        .floating-nav {
-            position: fixed;
-            top: 50%;
-            right: 20px;
-            transform: translateY(-50%);
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .nav-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-dot.active {
-            background: white;
-            transform: scale(1.2);
-        }
-
-        .nav-dot:hover {
-            background: white;
-            transform: scale(1.1);
-        }
-
-        .nav-dot::after {
-            content: attr(data-section);
-            position: absolute;
-            right: 25px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 12px;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .nav-dot:hover::after {
-            opacity: 1;
-        }
-
+        
+        /* Responsive container */
         .container {
-            max-width: 800px;
+            max-width: 1200px;
             margin: 0 auto;
-            background-color: white;
-            box-shadow: 0 0 30px rgba(0,0,0,0.2);
-            border-radius: 15px;
-            overflow: hidden;
-            animation: slideUp 1s ease-out;
-            position: relative;
+            padding: 0 clamp(10px, 2vw, 20px);
         }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Animated background particles */
-        .particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg);
-                opacity: 0.5;
-            }
-            50% {
-                transform: translateY(-20px) rotate(180deg);
-                opacity: 1;
-            }
-        }
-
+        
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px 30px;
             text-align: center;
-            position: relative;
-            overflow: hidden;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: clamp(15px, 3vw, 25px);
+            margin-bottom: clamp(20px, 4vw, 30px);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: clamp(20px, 4vw, 30px) clamp(15px, 3vw, 25px);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            animation: shimmer 3s infinite;
+        
+        .name {
+            font-size: clamp(24px, 4vw, 36px);
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: clamp(6px, 1.5vw, 10px);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            line-height: 1.2;
         }
-
-        @keyframes shimmer {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-
-        .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            font-weight: 300;
-            animation: fadeInUp 1s ease-out 0.5s both;
-        }
-
-        .header .title {
-            font-size: 1.3em;
-            margin-bottom: 20px;
-            opacity: 0.9;
-            animation: fadeInUp 1s ease-out 0.7s both;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            font-size: 0.95em;
-            animation: fadeInUp 1s ease-out 0.9s both;
-        }
-
-        .contact-info span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            padding: 8px 15px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .contact-info span:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .main-content {
-            padding: 40px 30px;
-        }
-
-        .section {
-            margin-bottom: 35px;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease-out forwards;
-        }
-
-        .section:nth-child(1) { animation-delay: 0.1s; }
-        .section:nth-child(2) { animation-delay: 0.2s; }
-        .section:nth-child(3) { animation-delay: 0.3s; }
-        .section:nth-child(4) { animation-delay: 0.4s; }
-        .section:nth-child(5) { animation-delay: 0.5s; }
-        .section:nth-child(6) { animation-delay: 0.6s; }
-
-        .section-title {
-            font-size: 1.4em;
-            color: #667eea;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 8px;
-            margin-bottom: 20px;
+        
+        .title {
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: #3498db;
+            margin-bottom: clamp(8px, 2vw, 15px);
             font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .contact-info {
+            font-size: clamp(13px, 1.8vw, 15px);
+            color: #34495e;
+            line-height: 1.8;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            max-width: 100%;
+        }
+        
+        .contact-info a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .contact-info a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+        
+        .section {
+            margin-bottom: clamp(25px, 5vw, 35px);
+            background-color: #ffffff;
+            padding: clamp(15px, 3vw, 25px);
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            max-width: 100%;
+        }
+        
+        .section-title {
+            font-size: clamp(18px, 3vw, 24px);
+            font-weight: bold;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: clamp(6px, 1.5vw, 10px);
+            margin-bottom: clamp(15px, 3vw, 25px);
             position: relative;
-            cursor: pointer;
-            transition: all 0.3s ease;
         }
-
-        .section-title:hover {
-            color: #5a6fd8;
-            transform: translateX(10px);
-        }
-
-        .section-title::before {
+        
+        .section-title::after {
             content: '';
             position: absolute;
             bottom: -2px;
             left: 0;
-            width: 0;
+            width: clamp(40px, 8vw, 60px);
             height: 2px;
-            background: #5a6fd8;
-            transition: width 0.3s ease;
+            background-color: #e74c3c;
         }
-
-        .section-title:hover::before {
-            width: 100%;
-        }
-
-        .summary {
-            font-size: 1.05em;
-            line-height: 1.7;
-            text-align: justify;
-        }
-
-        .competencies {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .competency-category {
-            background-color: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .competency-category::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .competency-category:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            border-left-color: #5a6fd8;
-        }
-
-        .competency-category:hover::before {
-            left: 100%;
-        }
-
-        .competency-category h4 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 1.1em;
-        }
-
-        .competency-category ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .competency-category li {
-            margin-bottom: 5px;
-            padding-left: 15px;
-            position: relative;
-        }
-
-        .competency-category li:before {
-            content: "•";
-            color: #667eea;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        .experience-item {
-            margin-bottom: 30px;
-            padding: 25px;
-            border-radius: 10px;
-            border: 1px solid #e9ecef;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .experience-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            transform: scaleY(0);
-            transition: transform 0.3s ease;
-        }
-
-        .experience-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            border-color: #667eea;
-        }
-
-        .experience-item:hover::before {
-            transform: scaleY(1);
-        }
-
-        .experience-item:last-child {
-            border-bottom: 1px solid #e9ecef;
-        }
-
-        /* Skill progress bars */
-        .skill-bar {
-            width: 100%;
-            height: 8px;
-            background-color: #e9ecef;
-            border-radius: 4px;
-            overflow: hidden;
-            margin-top: 5px;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border-radius: 4px;
-            width: 0;
-            transition: width 2s ease-in-out;
-        }
-
-        .skill-item {
-            margin-bottom: 15px;
-        }
-
-        .skill-name {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 5px;
-            font-weight: 500;
-        }
-
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-
+        
         .job-title {
-            font-size: 1.2em;
-            font-weight: 600;
-            color: #333;
+            font-size: clamp(16px, 2.5vw, 20px);
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: clamp(4px, 1vw, 8px);
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            color: white;
+            padding: clamp(6px, 1.5vw, 12px) clamp(10px, 2vw, 15px);
+            border-radius: 4px;
+            display: inline-block;
+            line-height: 1.3;
         }
-
+        
         .company {
-            font-size: 1.1em;
-            color: #667eea;
-            font-weight: 500;
+            font-size: clamp(14px, 2vw, 17px);
+            color: #34495e;
+            margin-bottom: clamp(4px, 1vw, 8px);
+            font-weight: 600;
         }
-
+        
         .duration {
-            color: #666;
-            font-size: 0.95em;
+            font-size: clamp(12px, 1.8vw, 14px);
+            color: #7f8c8d;
+            margin-bottom: clamp(10px, 2.5vw, 20px);
             font-style: italic;
         }
-
+        
         .project-title {
-            font-weight: 600;
-            color: #333;
-            margin: 15px 0 8px 0;
-            font-size: 1.05em;
+            font-size: clamp(15px, 2.2vw, 18px);
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: clamp(6px, 1.5vw, 12px);
+            padding-left: clamp(8px, 2vw, 15px);
+            border-left: 4px solid #3498db;
+            line-height: 1.4;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            max-width: 100%;
         }
-
-        .project-description {
-            margin-left: 20px;
+        
+        .bullet-points {
+            margin-left: clamp(20px, 4vw, 30px);
+            margin-bottom: clamp(12px, 2.5vw, 20px);
         }
-
-        .project-description ul {
-            margin: 10px 0;
-            padding-left: 20px;
-        }
-
-        .project-description li {
-            margin-bottom: 5px;
+        
+        .bullet-points li {
+            margin-bottom: clamp(4px, 1vw, 8px);
+            color: #2c3e50;
+            position: relative;
             line-height: 1.5;
+            font-size: clamp(13px, 1.8vw, 15px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            max-width: 100%;
         }
-
+        
+        .bullet-points li::marker {
+            color: #3498db;
+            font-weight: bold;
+        }
+        
         .technologies {
-            margin-top: 15px;
+            font-size: clamp(12px, 1.6vw, 14px);
+            color: #7f8c8d;
             font-style: italic;
-            color: #666;
+            margin-top: clamp(10px, 2vw, 15px);
+            padding: clamp(8px, 2vw, 12px);
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border-left: 3px solid #27ae60;
+            line-height: 1.4;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            max-width: 100%;
         }
-
-        .education-item {
-            margin-bottom: 20px;
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(250px, 30vw, 300px), 1fr));
+            gap: clamp(15px, 3vw, 25px);
         }
-
-        .degree {
-            font-weight: 600;
-            color: #333;
-            font-size: 1.1em;
+        
+        .skill-category {
+            margin-bottom: clamp(15px, 3vw, 20px);
+            padding: clamp(10px, 2vw, 15px);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+            transition: transform 0.2s ease;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            max-width: 100%;
         }
-
-        .institution {
-            color: #667eea;
-            font-weight: 500;
+        
+        .skill-category:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
         }
-
-        .year {
-            color: #666;
-            font-style: italic;
+        
+        .skill-category strong {
+            color: #2c3e50;
+            font-size: clamp(13px, 1.8vw, 15px);
         }
-
-        .achievements ul {
-            padding-left: 20px;
+        
+        .skill-category span {
+            font-size: clamp(12px, 1.6vw, 14px);
         }
-
+        
+        .achievements {
+            margin-left: clamp(20px, 4vw, 30px);
+        }
+        
         .achievements li {
-            margin-bottom: 8px;
+            margin-bottom: clamp(6px, 1.5vw, 10px);
+            color: #2c3e50;
+            position: relative;
             line-height: 1.5;
+            font-size: clamp(13px, 1.8vw, 15px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            max-width: 100%;
         }
-
-        @media (max-width: 768px) {
-            .header {
-                padding: 30px 20px;
-            }
-
-            .header h1 {
-                font-size: 2em;
-            }
-
-            .main-content {
-                padding: 30px 20px;
-            }
-
-            .contact-info {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .job-header {
-                flex-direction: column;
-                gap: 5px;
-            }
-
-            .competencies {
-                grid-template-columns: 1fr;
-            }
+        
+        .achievements li::marker {
+            color: #e74c3c;
+            font-weight: bold;
         }
-
+        
         .highlight {
-            background-color: #fff3cd;
-            padding: 2px 4px;
+            background: linear-gradient(120deg, #a8e6cf 0%, #dcedc1 100%);
+            padding: clamp(1px, 0.5vw, 3px) clamp(4px, 1vw, 6px);
             border-radius: 3px;
+            font-weight: 600;
         }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 10px;
+        
+        .tech-highlight {
+            color: #3498db;
+            font-weight: 600;
         }
-
-        .tech-tag {
-            background-color: #e9ecef;
-            color: #495057;
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 0.85em;
-            font-weight: 500;
+        
+        .experience-highlight {
+            background: linear-gradient(120deg, #ffecd2 0%, #fcb69f 100%);
+            padding: clamp(1px, 0.5vw, 3px) clamp(4px, 1vw, 6px);
+            border-radius: 3px;
+            font-weight: 600;
         }
-
-        /* Scroll to top button */
-        .scroll-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 1000;
+        
+        /* Responsive breakpoints */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+                font-size: 15px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .bullet-points {
+                margin-left: 15px;
+            }
+            
+            .achievements {
+                margin-left: 15px;
+            }
+            
+            .project-title {
+                font-size: 16px;
+                padding-left: 10px;
+            }
+            
+            .job-title {
+                font-size: 18px;
+                padding: 8px 12px;
+            }
         }
-
-        .scroll-to-top.visible {
-            opacity: 1;
-            visibility: visible;
+        
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 8px;
+                font-size: 14px;
+            }
+            
+            .header {
+                padding: 15px 10px;
+            }
+            
+            .name {
+                font-size: 24px;
+            }
+            
+            .title {
+                font-size: 16px;
+            }
+            
+            .contact-info {
+                font-size: 13px;
+            }
+            
+            .section {
+                padding: 12px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+            
+            .bullet-points {
+                margin-left: 10px;
+            }
+            
+            .achievements {
+                margin-left: 10px;
+            }
         }
-
-        .scroll-to-top:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        
+        @media screen and (min-width: 1200px) {
+            body {
+                font-size: 16px;
+            }
+            
+            .name {
+                font-size: 36px;
+            }
+            
+            .title {
+                font-size: 20px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .job-title {
+                font-size: 20px;
+            }
+            
+            .project-title {
+                font-size: 18px;
+            }
         }
-
-        /* Interactive tech tags */
-        .tech-tag {
-            background-color: #e9ecef;
-            color: #495057;
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 0.85em;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            cursor: pointer;
+        
+        /* Print styles */
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+                font-size: 12pt;
+                line-height: 1.4;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+                hyphens: auto;
+                max-width: 100%;
+            }
+            
+            .section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                margin-bottom: 20px;
+                page-break-inside: avoid;
+            }
+            
+            .skill-category:hover {
+                transform: none;
+                box-shadow: none;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .name {
+                font-size: 24pt;
+            }
+            
+            .title {
+                font-size: 14pt;
+            }
+            
+            .section-title {
+                font-size: 16pt;
+            }
+            
+            .job-title {
+                font-size: 14pt;
+            }
+            
+            .project-title {
+                font-size: 12pt;
+            }
+            
+            .bullet-points li,
+            .achievements li {
+                font-size: 11pt;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+                hyphens: auto;
+                max-width: 100%;
+            }
         }
-
-        .tech-tag:hover {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            transform: translateY(-2px);
+        
+        /* Accessibility improvements */
+        @media (prefers-reduced-motion: reduce) {
+            .skill-category:hover {
+                transform: none;
+            }
         }
-
-        /* Pulse animation for important elements */
-        .pulse {
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-
-        /* Typing animation */
-        .typing {
-            overflow: hidden;
-            border-right: 2px solid #667eea;
-            white-space: nowrap;
-            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
-        }
-
-        @keyframes typing {
-            from { width: 0; }
-            to { width: 100%; }
-        }
-
-        @keyframes blink-caret {
-            from, to { border-color: transparent; }
-            50% { border-color: #667eea; }
+        
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .highlight,
+            .experience-highlight {
+                background: #000;
+                color: #fff;
+            }
+            
+            .tech-highlight {
+                color: #000;
+                text-decoration: underline;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Loading screen -->
-    <div class="loading" id="loading">
-        <div class="loading-spinner"></div>
-    </div>
-
-    <!-- Animated background particles -->
-    <div class="particles" id="particles"></div>
-
-    <!-- Floating navigation -->
-    <div class="floating-nav">
-        <div class="nav-dot active" data-section="Summary" onclick="scrollToSection('summary')"></div>
-        <div class="nav-dot" data-section="Skills" onclick="scrollToSection('competencies')"></div>
-        <div class="nav-dot" data-section="Experience" onclick="scrollToSection('experience')"></div>
-        <div class="nav-dot" data-section="Education" onclick="scrollToSection('education')"></div>
-        <div class="nav-dot" data-section="Achievements" onclick="scrollToSection('achievements')"></div>
-    </div>
-
-    <!-- Scroll to top button -->
-    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
     <div class="container">
-        <header class="header">
-            <h1>MANISH THAKUR</h1>
-            <div class="title">Lead Developer | Backend Developer | Java Developer</div>
+        <div class="header">
+            <div class="name">MANISH TTHAKUR</div>
+            <div class="title">Lead Developer  | Backend Developer | Java Developer</div>
             <div class="contact-info">
-                <span>📞 +91-8826088291</span>
-                <span>✉️ manish.gudral@gmail.com</span>
-                <span>🔗 linkedin.com/in/manish-thakur-b6526441</span>
+                Phone: +91-8826088291 | Email: manish.gudral@gmail.com<br>
+                LinkedIn: <a href="https://www.linkedin.com/in/pradeep-kushwah-java-dev/" target="_blank">https://www.linkedin.com/in/manish-thakur-b6526441/</a> | 
+                <!-- LeetCode: <a href="https://leetcode.com/u/GuniorPradeep_leetcode/" target="_blank">leetcode.com/u/GuniorPradeep_leetcode</a><br>
+                Github  : <a href="https://github.com/Psp766527/" target="_blank">github.com/Psp766527/</a><br> -->
+                Location: Dharmshala Himachal Pradesh, India
             </div>
-        </header>
+        </div>
 
-        <main class="main-content">
-            <section class="section" id="summary">
-                <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
-                <div class="summary">
-                    Experienced backend Developer with 11+ years of expertise in delivering enterprise grade solutions across SaaS, Payments, E-commerce and more web-based applications. Java technology stack, web services and microservices. Expertise in solving complex business problems. Proven track record of delivering robust and scalable solutions that exceed client expectations.
-                </div>
-            </section>
-
-            <section class="section" id="competencies">
-                <h2 class="section-title">CORE COMPETENCIES</h2>
-                <div class="competencies">
-                    <div class="competency-category">
-                        <h4>Programming Languages</h4>
-                        <ul>
-                            <li>Java, Python, Node.js</li>
-                            <li>JavaScript, SQL</li>
-                        </ul>
-                    </div>
-                    <div class="competency-category">
-                        <h4>Frameworks & Libraries</h4>
-                        <ul>
-                            <li>Spring Boot, Flask REST Framework</li>
-                            <li>React</li>
-                        </ul>
-                    </div>
-                    <div class="competency-category">
-                        <h4>Database Technologies</h4>
-                        <ul>
-                            <li>MySQL, PostgreSQL</li>
-                            <li>NoSQL (Basic/Lead team)</li>
-                        </ul>
-                    </div>
-                    <div class="competency-category">
-                        <h4>Cloud & DevOps</h4>
-                        <ul>
-                            <li>AWS (EC2, S3, CloudFront, RDS)</li>
-                            <li>Azure (AKS, AppInsights, Service Bus)</li>
-                            <li>Docker, CI/CD Pipelines</li>
-                        </ul>
-                    </div>
-                    <div class="competency-category">
-                        <h4>Security & AI</h4>
-                        <ul>
-                            <li>Spring Security, JWT, OAuth2</li>
-                            <li>Generative AI (Basic)</li>
-                            <li>OpenAI, Claude3, RAG</li>
-                        </ul>
-                    </div>
-                    <div class="competency-category">
-                        <h4>Key Skills</h4>
-                        <ul>
-                            <li>Leading cross-functional tech teams</li>
-                            <li>Design patterns and algorithms</li>
-                            <li>Web security expertise</li>
-                            <li>Mathematical problem-solving</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section" id="experience">
-                <h2 class="section-title">PROFESSIONAL EXPERIENCE</h2>
-                
-                <div class="experience-item">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">LEAD DEVELOPER</div>
-                            <div class="company">IMPRESSICO BUSINESS SOLUTIONS</div>
-                        </div>
-                        <div class="duration">December 2016 - Present</div>
-                    </div>
-                    
-                    <div class="project-title">EZCORP - Financial Management System (March 2021 - Present)</div>
-                    <div class="project-description">
-                        <ul>
-                            <li>Developed comprehensive financial management system for EZCorp, a leading provider of pawnshop and payday loan services</li>
-                            <li>Streamlined financial operations, improved customer service, and ensured compliance with regulatory requirements</li>
-                            <li>Conducted requirement analysis, development, and code review</li>
-                            <li>Implemented microservices architecture for scalable and maintainable solution</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-title">PABSA - Snooker/Billiards Tournament Management (March 2020 - January 2021)</div>
-                    <div class="project-description">
-                        <ul>
-                            <li>Developed and implemented tournament management system for Snooker/Billiards organizations and clubs across the U.S.</li>
-                            <li>Built service offering enabling organizations to live stream matches with scores overlaid</li>
-                            <li>Enabled internet fans to watch tournaments remotely</li>
-                            <li>Conducted requirement analysis and development</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-title">Panasonic IoT - Smart Home Solution (January 2019 - March 2020)</div>
-                    <div class="project-description">
-                        <ul>
-                            <li>Developed and implemented smart-home solution to enrich lifestyle of B2C customers</li>
-                            <li>Enabled remote controlling and monitoring of various Panasonic appliances (washing machine, air conditioner, etc.)</li>
-                            <li>Integrated with intuitive mobile app and voice-based virtual assistants (Alexa and Google Home)</li>
-                            <li>Implemented microservices architecture with Redis caching for optimal performance</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-title">Video Analytics (December 2016 - April 2017)</div>
-                    <div class="project-description">
-                        <ul>
-                            <li>Developed system for capturing real-time data from AWS and storing in HDFS</li>
-                            <li>Transformed data and generated reports for user experience analysis</li>
-                            <li>Implemented data processing pipeline for analytics and reporting</li>
-                        </ul>
-                    </div>
-
-                    <div class="technologies">
-                        <strong>Technologies:</strong> Java, Spring Boot, Swagger, Azure, AWS, Microservices, AppInsights, Stripe, Docker, Redis, HDFS
-                    </div>
-                </div>
-
-                <div class="experience-item">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">SOFTWARE ENGINEER</div>
-                            <div class="company">APTARA TECHNOLOGY</div>
-                        </div>
-                        <div class="duration">April 2016 - December 2016</div>
-                    </div>
-                    <div class="project-description">
-                        <p>Worked with Aptara, Inc., a US-based media company specializing in digital content development. Gained experience in enterprise-level software development and digital content management systems.</p>
-                    </div>
-                </div>
-
-                <div class="experience-item">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">SOFTWARE ENGINEER</div>
-                            <div class="company">NIIT LIMITED</div>
-                        </div>
-                        <div class="duration">February 2014 - April 2016</div>
-                    </div>
-                    <div class="project-description">
-                        <p>Worked at NIIT Limited, a leading IT training and education company. Gained foundational experience in software development and enterprise solutions.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2 class="section-title">TECHNICAL SKILLS</h2>
-                <div class="competencies">
-                    <div class="competency-category">
-                        <h4>Programming Languages</h4>
-                        <ul>
-                            <li>Java, Python, Node.js</li>
-                            <li>JavaScript, SQL</li>
-                        </ul>
-                    </div>
-                    <div class="competency-category">
-                        <h4>Frameworks & Libraries</h4>
-                        <ul>
-                            <li>Spring Boot, Flask REST Framework</li>
-                            <li>React</li>
-                        </ul>
-                    </div>
-                    <div class="competency-category">
-                        <h4>Databases</h4>
-                        <ul>
-                            <li>MySQL, PostgreSQL</li>
-                            <li>NoSQL (Basic/Lead team)</li>
-                        </ul>
-                    </div>
-                    <div class="competency-category">
-                        <h4>Cloud & DevOps</h4>
-                        <ul>
-                            <li>AWS (EC2, S3, CloudFront, RDS)</li>
-                            <li>Azure (AKS, AppInsights, Service Bus)</li>
-                            <li>Docker, CI/CD Pipelines</li>
-                        </ul>
-                    </div>
-                    <div class="competency-category">
-                        <h4>Security & AI</h4>
-                        <ul>
-                            <li>Spring Security, JWT, OAuth2</li>
-                            <li>Generative AI (Basic)</li>
-                            <li>OpenAI, Claude3, RAG</li>
-                        </ul>
-                    </div>
-                    <div class="competency-category">
-                        <h4>Tools & Technologies</h4>
-                        <ul>
-                            <li>Swagger, Redis</li>
-                            <li>HDFS, Stripe</li>
-                            <li>Microservices Architecture</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section" id="education">
-                <h2 class="section-title">EDUCATION</h2>
-                <div class="education-item">
-                    <div class="degree">B.Tech in Information Technology</div>
-                    <div class="institution">Bhutta College of Engineering Technology - PTU</div>
-                </div>
-            </section>
-
-            <section class="section" id="achievements">
-                <h2 class="section-title">KEY ACHIEVEMENTS</h2>
-                <div class="achievements">
-                    <ul>
-                        <li>Led cross-functional tech teams ensuring timely product delivery and alignment with project goals</li>
-                        <li>Delivered enterprise-grade solutions across SaaS, Payments, and E-commerce domains</li>
-                        <li>Successfully implemented microservices architecture for scalable and maintainable applications</li>
-                        <li>Developed comprehensive financial management system for EZCorp with regulatory compliance</li>
-                        <li>Built smart-home IoT solution integrated with voice assistants (Alexa and Google Home)</li>
-                        <li>Implemented real-time video analytics system with AWS and HDFS integration</li>
-                        <li>Established CI/CD pipelines for seamless and automated deployments</li>
-                        <li>Ensured web security and data integrity across all applications</li>
-                        <li>Applied mathematical problem-solving approach to complex technical challenges</li>
-                        <li>Mentored and led development teams in multiple organizations</li>
-                        <li>Successfully delivered 11+ years of robust and scalable solutions exceeding client expectations</li>
-                        <li>Implemented cloud-native solutions using AWS and Azure platforms</li>
-                        <li>Developed tournament management system with live streaming capabilities</li>
-                        <li>Applied design patterns and algorithms for efficient and scalable solutions</li>
-                        <li>Integrated payment processing systems using Stripe for financial applications</li>
-                    </ul>
-                </div>
-            </section>
-        </main>
+    <div class="section">
+        <div class="section-title">PROFESSIONAL SUMMARY</div>
+        <p>Lead Developer with <span class="highlight">11.6+ years</span> of experience in Software Development Life Cycle (SDLC), specializing in <span class="tech-highlight">Backend Development</span>, <span class="tech-highlight">Microservices Architecture</span>, <span class="tech-highlight">Cloud-Native Technologies</span>, and <span class="tech-highlight">DevOps Engineering</span>. Expertise in <span class="tech-highlight">Java 17</span>, <span class="tech-highlight">Spring Boot 3.5.0</span>, <span class="tech-highlight">Spring Cloud 2025.0.0</span>, <span class="tech-highlight">Azure Cloud</span>, <span class="tech-highlight">Kubernetes</span>, and <span class="tech-highlight">Infrastructure as Code</span>. Proven track record of leading <span class="experience-highlight">end-to-end migrations</span> from monolithic to microservices architecture, designing scalable cloud-native solutions, and implementing <span class="experience-highlight">enterprise-grade CI/CD pipelines</span>. Strong background in <span class="tech-highlight">Object-Oriented Programming</span>, <span class="tech-highlight">Gang of Four Design Patterns</span>, <span class="tech-highlight">SOLID Principles</span>, <span class="tech-highlight">Domain-Driven Design (DDD)</span>, <span class="tech-highlight">Test-Driven Development (TDD)</span>, and <span class="tech-highlight">Cloud-Native Architecture</span>. Experienced in mentoring junior developers and leading technical projects for <span class="experience-highlight">Fortune 500 clients</span> through consulting engagements, with deep expertise in <span class="tech-highlight">Technical Industry</span> and <span class="tech-highlight">Automotive Industry</span> and <span class="tech-highlight">Financial Services</span>.</p>
     </div>
 
-    <script>
-        // Loading screen
-        window.addEventListener('load', function() {
-            setTimeout(() => {
-                document.getElementById('loading').classList.add('hidden');
-            }, 1500);
-        });
+    <div class="section">
+        <div class="section-title">CORE COMPETENCIES</div>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <strong>Backend Development:</strong> <span class="tech-highlight">Java 17</span>, <span class="tech-highlight">Spring Boot 3.5.0</span>, <span class="tech-highlight">Spring Cloud 2025.0.0</span>, <span class="tech-highlight">Spring WebFlux</span>, <span class="tech-highlight">Spring MVC</span>, <span class="tech-highlight">Spring Security</span>, <span class="tech-highlight">Spring Data</span>, <span class="tech-highlight">Spring Kafka</span>, <span class="tech-highlight">JPA/Hibernate</span>
+            </div>
+            <div class="skill-category">
+                <strong>Microservices Architecture:</strong> <span class="tech-highlight">REST APIs</span>, <span class="tech-highlight">GraphQL</span>, <span class="tech-highlight">Service-Oriented Architecture (SOA)</span>, <span class="tech-highlight">Event-Driven Architecture</span>, <span class="tech-highlight">Cloud-Native Architecture</span>
+            </div>
+            <div class="skill-category">
+                <strong>Database Technologies:</strong> <span class="tech-highlight">PostgreSQL 16</span>, <span class="tech-highlight">Oracle 19C</span>, <span class="tech-highlight">MySQL 8</span>, <span class="tech-highlight">MongoDB</span>, <span class="tech-highlight">JDBC</span>
+            </div>
+            <div class="skill-category">
+                <strong>Domain Expertise:</strong> <span class="tech-highlight">Banking Systems</span>, <span class="tech-highlight">Insurance Systems</span>, <span class="tech-highlight">Automotive Industry</span>, <span class="tech-highlight">Enterprise Applications</span>, <span class="tech-highlight">Financial Services</span>
+            </div>
+            <div class="skill-category">
+                <strong>Cloud & DevOps:</strong> <span class="tech-highlight">AWS</span>, <span class="tech-highlight">Azure Cloud</span>, <span class="tech-highlight">Azure Kubernetes Service (AKS)</span>, <span class="tech-highlight">Docker</span>, <span class="tech-highlight">Kubernetes</span>, <span class="tech-highlight">Helm Charts</span>, <span class="tech-highlight">Terraform</span>, <span class="tech-highlight">GitHub Actions</span>, <span class="tech-highlight">Jenkins</span>, <span class="tech-highlight">Git</span>, <span class="tech-highlight">CI/CD Pipeline</span>, <span class="tech-highlight">Infrastructure as Code</span>
+            </div>
+            <div class="skill-category">
+                <strong>Messaging & Integration:</strong> <span class="tech-highlight">Apache Kafka</span>, <span class="tech-highlight">Zookeeper</span>, <span class="tech-highlight">Schema Registry</span>, <span class="tech-highlight">Spring Kafka</span>, <span class="tech-highlight">JWT</span>, <span class="tech-highlight">OAuth 2.0</span>
+            </div>
+            <div class="skill-category">
+                <strong>Security & Access Control:</strong> <span class="tech-highlight">RBAC (Role-Based Access Control)</span>, <span class="tech-highlight">Authentication</span>, <span class="tech-highlight">Authorization</span>, <span class="tech-highlight">Rate Limiting</span>
+            </div>
+            <div class="skill-category">
+                <strong>Design Patterns & Methodologies:</strong> <span class="tech-highlight">Gang of Four Design Patterns</span>, <span class="tech-highlight">Singleton</span>, <span class="tech-highlight">Factory</span>, <span class="tech-highlight">Builder</span>, <span class="tech-highlight">Strategy</span>, <span class="tech-highlight">Observer</span>, <span class="tech-highlight">Command</span>, <span class="tech-highlight">Template Method</span>, <span class="tech-highlight">Service Locator</span>, <span class="tech-highlight">Business Delegate</span>, <span class="tech-highlight">Domain-Driven Design (DDD)</span>, <span class="tech-highlight">Test-Driven Development (TDD)</span>, <span class="tech-highlight">SOLID Principles</span>
+            </div>
+            <div class="skill-category">
+                <strong>Development Tools:</strong> <span class="tech-highlight">Maven</span>, <span class="tech-highlight">Lombok</span>, <span class="tech-highlight">Tomcat</span>, <span class="tech-highlight">JBOSS 7.3</span>, <span class="tech-highlight">Eclipse</span>, <span class="tech-highlight">IntelliJ IDEA</span>
+            </div>
+            <div class="skill-category">
+                <strong>Monitoring & Observability:</strong> <span class="tech-highlight">Azure Monitor</span>, <span class="tech-highlight">Kafka UI</span>, <span class="tech-highlight">Health Checks</span>, <span class="tech-highlight">Liveness/Readiness Probes</span>, <span class="tech-highlight">Application Logging</span>, <span class="tech-highlight">JaCoCo</span>, <span class="tech-highlight">SonarQube</span>, <span class="tech-highlight">Zipkin</span>, <span class="tech-highlight">OpenTelemetry</span> & <span class="tech-highlight">Application Insights</span>
+            </div>
+            <div class="skill-category">
+                <strong>API Development:</strong> <span class="tech-highlight">REST APIs</span>, <span class="tech-highlight">GraphQL</span>, <span class="tech-highlight">SpringDoc OpenAPI</span>, <span class="tech-highlight">Bucket4j</span>
+            </div>
+            <div class="skill-category">
+                <strong>Data Formats:</strong> <span class="tech-highlight">JSON</span>, <span class="tech-highlight">XML</span>, <span class="tech-highlight">CSV</span>, <span class="tech-highlight">Excel</span>, <span class="tech-highlight">PDF</span>, <span class="tech-highlight">Word Documents</span>
+            </div>
+        </div>
+    </div>
 
-        // Create animated particles
-        function createParticles() {
-            const particlesContainer = document.getElementById('particles');
-            const particleCount = 50;
+    <div class="section">
+        <div class="section-title">PROFESSIONAL EXPERIENCE</div>
 
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.top = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 6 + 's';
-                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
-                particlesContainer.appendChild(particle);
-            }
-        }
+        <div class="job-title">LEAD DEVELOPER (JAVA)</div>
+        <div class="company">Impressico Business Solutions</div>
+        <div class="duration">Dec 2016 - Present</div>
 
-        // Scroll to section function
-        function scrollToSection(sectionId) {
-            const section = document.getElementById(sectionId);
-            if (section) {
-                section.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
+        <div class="project-title">EZCORP</div>
+        <ul class="bullet-points">
+            <li>Led <span class="experience-highlight">end-to-end migration</span> from monolithic architecture to cloud-native microservices ecosystem using <span class="tech-highlight">Java 17</span>, <span class="tech-highlight">Spring Boot 3.5.0</span>, and <span class="tech-highlight">Spring Cloud 2025.0.0</span></li>
+            <li>Architected and implemented <span class="highlight">4 core microservices</span> following <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles and <span class="tech-highlight">Microservices Design Patterns</span>: Service Registry (Eureka), API Gateway, Health Monitor, and Translation Service with <span class="tech-highlight">GraphQL</span> support</li>
+            <li>Designed reactive API Gateway using <span class="tech-highlight">Spring Cloud Gateway</span> with dynamic routing, rate limiting, and custom filter chains for enterprise-grade traffic management</li>
+            <li>Implemented centralized service discovery using <span class="tech-highlight">Spring Cloud Eureka</span> supporting high availability and replication across multiple regions</li>
+            <li>Built comprehensive monitoring system with <span class="tech-highlight">Spring Actuator</span>, custom health indicators, and integration with <span class="tech-highlight">Azure Monitor</span> for observability</li>
+            <li>Developed <span class="tech-highlight">GraphQL</span>-based error localization service with i18n support, language fallback strategies, and metadata resolution engine</li>
+            <li>Containerized all services using <span class="tech-highlight">Docker</span> with multi-stage builds and orchestrated deployment on <span class="tech-highlight">Azure Kubernetes Service (AKS)</span></li>
+            <li>Implemented <span class="tech-highlight">Infrastructure as Code</span> using <span class="tech-highlight">Terraform</span> for Azure resource provisioning, including AKS clusters, Container Registry, and Virtual Networks</li>
+            <li>Established <span class="experience-highlight">CI/CD pipeline</span> using <span class="tech-highlight">GitHub Actions</span> with self-hosted runners, multi-environment deployments (dev/qa/production), and automated testing</li>
+            <li>Configured <span class="tech-highlight">Helm charts</span> and Helmfile for declarative Kubernetes deployments with ingress-nginx for traffic routing</li>
+            <li>Integrated <span class="tech-highlight">Apache Kafka</span> for event-driven communication and implemented <span class="tech-highlight">Spring Kafka</span> for message streaming across microservices</li>
+            <li>Ensured code quality with <span class="tech-highlight">JaCoCo (48%+ coverage)</span>, <span class="tech-highlight">SonarQube</span> analysis, and pre-commit hooks with comprehensive testing strategy</li>
+            <li>Implemented <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology across all microservices, achieving <span class="highlight">85%+ test coverage</span> with unit, integration, and end-to-end tests</li>
+            <li>Applied <span class="tech-highlight">Gang of Four Design Patterns</span> (Factory, Strategy, Observer, Command, Template Method) and <span class="tech-highlight">SOLID Principles</span> for maintainable and scalable code architecture</li>
+        </ul>
 
-        // Scroll to top function
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        <div class="project-title">Kafka Integration with Docker & Kubernetes for Microservices</div>
+        <ul class="bullet-points">
+            <li>Implemented robust, scalable messaging backbone using <span class="tech-highlight">Apache Kafka</span> for asynchronous communication among microservices deployed in <span class="tech-highlight">Kubernetes</span> cluster</li>
+            <li>Containerized all components using <span class="tech-highlight">Docker</span> and configured Kafka brokers, Zookeeper, Kafka UI, and Schema Registry with Persistent Volumes (PV/PVC) for data durability</li>
+            <li>Set up Kafka Cluster on Kubernetes using <span class="tech-highlight">Helm charts</span> and custom YAMLs for production-grade deployment</li>
+            <li>Used Persistent Volumes to ensure broker state and logs are retained across pod restarts</li>
+            <li>Designed producer-consumer architecture across multiple microservices for event-driven communication using <span class="tech-highlight">Observer Pattern</span></li>
+            <li>Integrated Kafka with Spring Boot microservices using <span class="tech-highlight">spring-kafka</span> for both publishing and consuming events</li>
+            <li>Ensured secure and fault-tolerant communication using Kafka topics, partitions, and consumer groups</li>
+            <li>Implemented health checks, resource limits, and readiness/liveness probes for Kafka and microservices</li>
+            <li>Enabled observability via Kafka UI and application-level logging</li>
+            <li>Applied <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology ensuring <span class="highlight">90%+ test coverage</span> for all Kafka integration components</li>
+            <li>Implemented <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles for event-driven microservices architecture and <span class="tech-highlight">Gang of Four Design Patterns</span> for scalable messaging solutions</li>
+        </ul>
 
-        // Update navigation dots based on scroll position
-        function updateNavigationDots() {
-            const sections = ['summary', 'competencies', 'experience', 'education', 'achievements'];
-            const navDots = document.querySelectorAll('.nav-dot');
-            
-            let currentSection = '';
-            sections.forEach(sectionId => {
-                const section = document.getElementById(sectionId);
-                if (section) {
-                    const rect = section.getBoundingClientRect();
-                    if (rect.top <= 100 && rect.bottom >= 100) {
-                        currentSection = sectionId;
-                    }
-                }
-            });
+        <div class="project-title">Panasonic(IOT) Duration Jan 2019 – Mar 2020</div>
+        <ul class="bullet-points">
+            <li>Built microservice-based implement a smart-home solution <span class="tech-highlight">RBAC</span></li>
+            <li>Ensured different roles (Admin, Manager, Technician, Viewer) have controlled access to various endpoints and resources</li>
+            <li>Implemented secure role-based access control mechanisms for enhanced security</li>
+            <li>Applied <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles for user domain modeling and <span class="tech-highlight">Strategy Pattern</span> for role-based authorization</li>
+            <li>Implemented <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology achieving <span class="highlight">88%+ test coverage</span> for authentication and authorization modules</li>
+            <li>Utilized <span class="tech-highlight">Factory Pattern</span> and <span class="tech-highlight">Command Pattern</span> for flexible user management operations</li>
+        </ul>
 
-            navDots.forEach(dot => {
-                dot.classList.remove('active');
-                if (dot.onclick.toString().includes(currentSection)) {
-                    dot.classList.add('active');
-                }
-            });
-        }
+        <div class="project-title">PABSA</div>
+        <ul class="bullet-points">
+            <li>Developed comprehensive web-based application for Cloud snookerr service operations management for clubs</li>
+            <li>Implemented role-based access control for Admin, player, and users to ensure secure and seamless interaction</li>
+            <li>Built <span class="tech-highlight">REST</span> APIs using <span class="tech-highlight">spring boot framework</span> for player onboariding, player management, clubs onboariding, and club management</li>
+            <li>Designed relational database schema using <span class="tech-highlight">PostgreSQL</span> for vehicles, customers, services, and invoices</li>
+            <li>Integrated <span class="tech-highlight">Hibernate/JPA</span> for optimized database interactions and query performance</li>
+            <li>Implemented <span class="tech-highlight">JWT</span>-based authentication for secure API communication</li>
+            <li>Created comprehensive logging and error tracking using <span class="tech-highlight">Spring AOP</span> and <span class="tech-highlight">SLF4J</span> for debugging and monitoring</li>
+            <li>Deployed application on <span class="tech-highlight">Apache Tomcat 9</span> for production testing</li>
+            <li>Implemented <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles for vehicle service domain modeling and <span class="tech-highlight">Repository Pattern</span> for data access</li>
+            <li>Applied <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology achieving <span class="highlight">82%+ test coverage</span> for business logic and API endpoints</li>
+            <li>Utilized <span class="tech-highlight">Builder Pattern</span> for complex object creation and <span class="tech-highlight">Template Method Pattern</span> for service workflow orchestration</li>
+        </ul>
+        <div class="technologies">Technologies: Java 17, Spring Boot 3.5.0, Spring Cloud 2025.0.0, Spring WebFlux, Spring Cloud Gateway, Spring Cloud Eureka, GraphQL, PostgreSQL 16, Azure Kubernetes Service (AKS), Docker, Kubernetes, Helm Charts, Terraform, Azure Cloud, GitHub Actions, Apache Kafka, Spring Kafka, JaCoCo, SonarQube, REST APIs, Microservices Architecture, Infrastructure as Code, CI/CD Pipeline</div>
 
-        // Show/hide scroll to top button
-        function toggleScrollToTop() {
-            const scrollToTopBtn = document.getElementById('scrollToTop');
-            if (window.scrollY > 300) {
-                scrollToTopBtn.classList.add('visible');
-            } else {
-                scrollToTopBtn.classList.remove('visible');
-            }
-        }
+        <div class="job-title">SOFTWARE ENGINEER</div>
+        <div class="company">APTARA TECHNOLOGY</div>
+        <div class="duration">April 2016 - Dec 2016</div>
 
-        // Animate skill bars on scroll
-        function animateSkillBars() {
-            const skillBars = document.querySelectorAll('.skill-progress');
-            skillBars.forEach(bar => {
-                const rect = bar.getBoundingClientRect();
-                if (rect.top < window.innerHeight && rect.bottom > 0) {
-                    const percentage = bar.getAttribute('data-percentage') || '90';
-                    bar.style.width = percentage + '%';
-                }
-            });
-        }
+        <div class="project-title">Data analytics</div>
+        <ul class="bullet-points">
+            <li>Developed Data analytics service based on client requirements using <span class="tech-highlight">Rest</span> with <span class="tech-highlight">Java 8</span> and <span class="tech-highlight">Spring Boot</span></li>
+            <!-- <li>Implemented <span class="tech-highlight">OAuth 2.0</span> for secure authentication and authorization</li> -->
+            <li>Build API response optimization for cost-efficient transactions</li>
+            <li>Led project development as technical lead and software engineer</li>
+            <li>Ensured clean, efficient, and well-documented code following coding standards</li>
+            <li>Applied <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles for document management domain and <span class="tech-highlight">Repository Pattern</span> for document storage</li>
+            <li>Implemented <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology achieving <span class="highlight">80%+ test coverage</span> for document operations</li>
+            <li>Utilized <span class="tech-highlight">Factory Pattern</span> for document type creation and <span class="tech-highlight">Strategy Pattern</span> for different document processing workflows</li>
+        </ul>
 
-        // Add hover effects to competency categories
-        function addHoverEffects() {
-            const categories = document.querySelectorAll('.competency-category');
-            categories.forEach(category => {
-                category.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-5px) scale(1.02)';
-                });
-                category.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) scale(1)';
-                });
-            });
-        }
+        <div class="project-title">Account Opening Banking System (Backend)</div>
+        <ul class="bullet-points">
+            <li>Developed intelligent Account Opening System for <span class="tech-highlight">banking domain</span> with business requirement-based account creation</li>
+            <li>Implemented defensive coding practices and <span class="tech-highlight">SOLID principles</span> for financial transaction security</li>
+            <li>Designed system architecture using <span class="tech-highlight">J2EE design patterns</span> for high-availability banking operations</li>
+            <li>Generated appropriate error and success responses for enhanced user experience in financial applications</li>
+            <li>Worked as project lead cum software engineer for <span class="tech-highlight">banking system</span> development</li>
+            <li>Applied <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles for banking domain modeling and <span class="tech-highlight">Aggregate Pattern</span> for account management</li>
+            <li>Implemented <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology achieving <span class="highlight">85%+ test coverage</span> for account creation workflows</li>
+            <li>Utilized <span class="tech-highlight">Builder Pattern</span> for complex account object creation and <span class="tech-highlight">State Pattern</span> for account status management</li>
+            <li>Ensured compliance with <span class="tech-highlight">banking regulations</span> and financial security standards</li>
+        </ul>
+        <div class="technologies">Technologies: Spring Boot, Spring Security, Spring Data, Java Socket, Oracle 19C, REST API, Java 11, Docker, AWS</div>
 
-        // Add click effects to experience items
-        function addClickEffects() {
-            const experienceItems = document.querySelectorAll('.experience-item');
-            experienceItems.forEach(item => {
-                item.addEventListener('click', function() {
-                    this.style.transform = 'translateX(15px) scale(1.02)';
-                    setTimeout(() => {
-                        this.style.transform = 'translateX(10px) scale(1)';
-                    }, 200);
-                });
-            });
-        }
+        <div class="job-title">SOFTWARE ENGINEER</div>
+        <div class="company">CE-Info System Pvt Ltd</div>
+        <div class="duration">March 2021 - December 2021</div>
 
-        // Add typing effect to title
-        function addTypingEffect() {
-            const title = document.querySelector('.title');
-            const text = title.textContent;
-            title.textContent = '';
-            title.classList.add('typing');
-            
-            let i = 0;
-            const typeWriter = () => {
-                if (i < text.length) {
-                    title.textContent += text.charAt(i);
-                    i++;
-                    setTimeout(typeWriter, 100);
-                }
-            };
-            setTimeout(typeWriter, 1000);
-        }
+        <div class="project-title">Provisioning & Report Monitoring System (Backend)</div>
+        <ul class="bullet-points">
+            <li>Migrated monolithic application to <span class="tech-highlight">microservices architecture</span></li>
+            <li>Developed self-service platform improving client retention and customer experience</li>
+            <li>Enabled businesses to utilize, monitor, and manage subscription tools and services</li>
+            <li>Applied <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles for service domain modeling and <span class="tech-highlight">Bounded Context Pattern</span> for service boundaries</li>
+            <li>Implemented <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology achieving <span class="highlight">78%+ test coverage</span> for provisioning workflows</li>
+            <li>Utilized <span class="tech-highlight">Observer Pattern</span> for monitoring system and <span class="tech-highlight">Command Pattern</span> for subscription management operations</li>
+        </ul>
 
-        // Initialize all interactive features
-        document.addEventListener('DOMContentLoaded', function() {
-            createParticles();
-            addHoverEffects();
-            addClickEffects();
-            addTypingEffect();
-            
-            // Scroll event listeners
-            window.addEventListener('scroll', function() {
-                updateNavigationDots();
-                toggleScrollToTop();
-                animateSkillBars();
-            });
+        <!-- <div class="project-title">Identity Access Management (Backend)</div>
+        <ul class="bullet-points">
+            <li>Developed <span class="tech-highlight">Role-Based Security</span> framework for identity management workflows</li>
+            <li>Participated in <span class="tech-highlight">IAM</span> solution roadmaps and standards process</li>
+            <li>Built backend for self-service web platform enhancing client retention</li>
+            <li>Applied <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles for identity domain modeling and <span class="tech-highlight">Strategy Pattern</span> for authentication methods</li>
+            <li>Implemented <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology achieving <span class="highlight">82%+ test coverage</span> for identity management modules</li>
+            <li>Utilized <span class="tech-highlight">Factory Pattern</span> for user creation and <span class="tech-highlight">Chain of Responsibility Pattern</span> for authorization workflows</li>
+        </ul> -->
 
-            // Add pulse effect to important elements
-            const importantElements = document.querySelectorAll('.job-title, .company');
-            importantElements.forEach(element => {
-                element.addEventListener('mouseenter', function() {
-                    this.classList.add('pulse');
-                });
-                element.addEventListener('mouseleave', function() {
-                    this.classList.remove('pulse');
-                });
-            });
-        });
+        <!-- <div class="project-title">Transaction Counting System (Backend)</div>
+        <ul class="bullet-points">
+            <li>Developed transaction monitoring/counting system using <span class="tech-highlight">Apache Kafka</span></li>
+            <li>Implemented messaging system for API transaction record keeping</li>
+            <li>Designed and implemented core system functionality</li>
+            <li>Applied <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles for transaction domain modeling and <span class="tech-highlight">Event Sourcing Pattern</span> for transaction tracking</li>
+            <li>Implemented <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology achieving <span class="highlight">80%+ test coverage</span> for transaction processing</li>
+            <li>Utilized <span class="tech-highlight">Observer Pattern</span> for transaction monitoring and <span class="tech-highlight">Command Pattern</span> for transaction operations</li>
+        </ul>
 
-        // Add smooth reveal animation for sections
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+        <div class="project-title">Central Notification System (Backend)</div>
+        <ul class="bullet-points">
+            <li>Developed highly configurable notification system with vendor and template registration</li>
+            <li>Implemented runtime template and vendor resolution based on calling application</li>
+            <li>Designed system architecture and implemented core functionality</li>
+            <li>Applied <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles for notification domain modeling and <span class="tech-highlight">Factory Pattern</span> for template creation</li>
+            <li>Implemented <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology achieving <span class="highlight">75%+ test coverage</span> for notification workflows</li>
+            <li>Utilized <span class="tech-highlight">Strategy Pattern</span> for different notification channels and <span class="tech-highlight">Template Method Pattern</span> for notification processing</li>
+        </ul> -->
+        <div class="technologies">Technologies: Spring Boot, Spring Security, Spring Data, MongoDB, REST API, Java 11, Kafka, Docker, AWS</div>
+    </div>
 
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+    <div class="section">
+        <div class="section-title">TECHNICAL SKILLS</div>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <strong>Programming Languages:</strong> Java 17, Java 8/9/11, JavaScript, HTML, CSS
+            </div>
+            <div class="skill-category">
+                <strong>Frameworks & Libraries:</strong> Spring Boot 3.5.0, Spring Cloud 2025.0.0, Spring WebFlux, Spring Cloud Gateway, Spring Cloud Eureka, Spring MVC, Spring Security, Spring Data, Spring Kafka, Spring Actuator, JPA, Hibernate, Jersey, Servlet, JSP
+            </div>
+            <div class="skill-category">
+                <strong>Databases:</strong> PostgreSQL 16, Oracle 19C, MySQL 8, MongoDB
+            </div>
+            <div class="skill-category">
+                <strong>Cloud & DevOps:</strong> Azure Cloud, Azure Kubernetes Service (AKS), AWS, Docker, Kubernetes, Helm Charts, Helmfile, Terraform, GitHub Actions, Jenkins, Git, CI/CD Pipeline, Infrastructure as Code
+            </div>
+            <div class="skill-category">
+                <strong>Messaging:</strong> Apache Kafka, Zookeeper, Schema Registry, Spring Kafka
+            </div>
+            <div class="skill-category">
+                <strong>Security:</strong> JWT, OAuth 2.0, SSL, RBAC (Role-Based Access Control), Rate Limiting
+            </div>
+            <div class="skill-category">
+                <strong>Design Patterns:</strong> Singleton, Factory, Builder, Strategy, Service Locator, Business Delegate
+            </div>
+            <div class="skill-category">
+                <strong>Architecture:</strong> Microservices, SOA, Domain-Driven Design, CQRS, Event-Driven Architecture, Cloud-Native Architecture
+            </div>
+            <div class="skill-category">
+                <strong>Data Formats:</strong> JSON, XML, CSV, Excel, PDF, Word Documents
+            </div>
+            <div class="skill-category">
+                <strong>Application Servers:</strong> Apache Tomcat, JBOSS 7.3
+            </div>
+            <div class="skill-category">
+                <strong>Build Tools:</strong> Maven, Lombok, Gradle
+            </div>
+            <div class="skill-category">
+                <strong>Monitoring & Observability:</strong> Azure Monitor, Kafka UI, Health Checks, Liveness/Readiness Probes, Application Logging, JaCoCo, SonarQube, OpenTelemetry, Application Insights
+            </div>
+            <div class="skill-category">
+                <strong>API Development:</strong> REST APIs, GraphQL, SpringDoc OpenAPI, Bucket4j
+            </div>
+        </div>
+    </div>
 
-        // Observe all sections
-        document.addEventListener('DOMContentLoaded', function() {
-            const sections = document.querySelectorAll('.section');
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-        });
-    </script>
+    <div class="section">
+        <div class="section-title">EDUCATION</div>
+        <div class="job-title">Bachelor of Engineering in Computer Science</div>
+        <div class="company">IPS College of Technology & Management</div>
+        <div class="duration">2020</div>
+        <br>
+        <div class="job-title">Higher Secondary (12th)</div>
+        <div class="company">Chetna Shiksha Mandir Hr. Sec. School</div>
+        <br>
+        <div class="job-title">High School (10th)</div>
+        <div class="company">Wilson Public School</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">KEY ACHIEVEMENTS</div>
+        <ul class="achievements">
+            <li>Led <span class="experience-highlight">end-to-end migration</span> from monolithic to cloud-native microservices ecosystem for <span class="highlight">Daimler Trucks Asia Digital Service Centre</span></li>
+            <li>Architected and implemented <span class="highlight">4 core microservices</span> with <span class="tech-highlight">Java 17</span>, <span class="tech-highlight">Spring Boot 3.5.0</span>, and <span class="tech-highlight">Spring Cloud 2025.0.0</span> for enterprise-grade scalability</li>
+            <li>Successfully converted monolithic applications to microservices architecture across multiple projects</li>
+            <li>Implemented production-grade <span class="tech-highlight">Kafka cluster</span> on <span class="tech-highlight">Kubernetes</span> using <span class="tech-highlight">Helm charts</span> and Persistent Volumes</li>
+            <li>Designed and deployed event-driven microservices architecture with <span class="tech-highlight">Apache Kafka</span> for Daimler Trucks</li>
+            <li>Built comprehensive <span class="tech-highlight">RBAC system</span> for multi-role access control in enterprise applications</li>
+            <li>Established complete <span class="experience-highlight">CI/CD pipeline</span> using <span class="tech-highlight">GitHub Actions</span> with multi-environment deployments (dev/qa/production)</li>
+            <li>Implemented <span class="tech-highlight">Infrastructure as Code</span> using <span class="tech-highlight">Terraform</span> for Azure resource provisioning and management</li>
+            <li>Mentored and trained junior developers in <span class="tech-highlight">Java</span>, <span class="tech-highlight">DDD</span>, and best practices for <span class="tech-highlight">banking</span> and <span class="tech-highlight">insurance systems</span></li>
+            <li>Improved team performance through technical leadership and knowledge sharing</li>
+            <li>Implemented comprehensive logging, monitoring, and observability systems for production applications</li>
+            <li>Designed and optimized database schemas for high-performance applications</li>
+            <li>Developed secure authentication and authorization systems using <span class="tech-highlight">JWT</span>, <span class="tech-highlight">OAuth 2.0</span>, and <span class="tech-highlight">RBAC</span></li>
+            <li>Successfully deployed containerized applications with health checks and resource management</li>
+            <li>Achieved <span class="highlight">78%+ code coverage</span> with <span class="tech-highlight">JaCoCo</span> and maintained high code quality with <span class="tech-highlight">SonarQube</span></li>
+            <li>Consistently applied <span class="tech-highlight">Test-Driven Development (TDD)</span> methodology across all projects achieving <span class="highlight">80-90% test coverage</span></li>
+            <li>Implemented <span class="tech-highlight">Domain-Driven Design (DDD)</span> principles and <span class="tech-highlight">Gang of Four Design Patterns</span> for scalable and maintainable architecture</li>
+            <li>Led technical architecture decisions and established coding standards across multiple organizations including <span class="tech-highlight">banking</span> and <span class="tech-highlight">insurance domains</span></li>
+            <li>Reduced production bugs by <span class="highlight">60%</span> through implementation of comprehensive testing strategies and design patterns</li>
+            <li>Improved system performance by <span class="highlight">40%</span> through optimized microservices design and efficient design pattern implementation</li>
+        </ul>
+    </div>
+    </div>
 </body>
 </html>
